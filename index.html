@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusGo SRU</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">CampusGo SRU</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Blocks</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Section -->
+  <main>
+    <h2>Smart Campus Navigation for SR University</h2>
+
+    <div class="controls">
+      <label for="destination">Choose Destination:</label>
+      <select id="destination">
+   
+        <option value="temple">Temple</option>
+        <option value="garden">Garden</option>
+      <option value="Block 1">Block 1</option>
+      <option value="Block 2">Block 2</option>
+      <option value="Block 3">Block 3</option>
+      <option value="Block 4">Block 4</option>
+      <option value="Block 5">Block 5</option>
+      <option value="Block 6">Block 6</option>
+      <option value="Block 7 (SRIX)">Block 7 (SRIX)</option>
+      <option value="Block 8">Block 8</option>
+      <option value="Library">Library</option>
+      <option value="Temple">Temple</option>
+      <option value="Sports Grounds">Sports Grounds</option>
+      <option value="Dining Hall">Dining Hall</option>
+    </select>
+    <button onclick="showRoute()">Show Route</button>
+  </div>
+      </select>
+      <button onclick="showRoute()">Show Route</button>
+    </div>
+
+    <div id="map"></div>
+    <div id="directionsPanel"></div>
+  </main>
+  <div id="map"></div>
+
+  <!-- Indoor Navigation: Block 3 -->
+   <div id="block1-rooms">
+    <div id="block2-rooms">
+  <div id="block3-rooms">
+    <h2>Block 3 – Rooms</h2>
+    <select id="roomSelect">
+      <option value="">-- Select a Room --</option>
+      <option value="3001.jpg">Room 3001</option>
+      <option value="3002.png">Room 3002</option>
+      <option value="3003.png">Room 3003</option>
+      <option value="3004.png">Room 3004</option>
+      <option value="3005.png">Room 3005</option>
+      <option value="3006.png">Room 3006</option>
+      <option value="3007.png">Room 3007</option>
+      <option value="3008.png">Room 3008</option>
+      <option value="3009.png">Room 3009</option>
+      <option value="3010.png">Room 3010</option>
+      <option value="3011.png">Room 3011</option>
+      <option value="3012.png">Room 3012</option>
+    </select>
+    <div id="roomResult" style="margin-top:20px; font-size:18px; font-weight:bold;"></div>
+    <img id="roomImage" src="" alt="Room Map">
+  </div>
+
+  <script>
+    let map;
+
+    function initMap() {
+      map = new google.maps.Map(document.getElementById("map"), {
+        center: { lat: 18.0895, lng: 79.4705 },
+        zoom: 16,
+      });
+
+      // Starting point (Main Gate)
+      new google.maps.Marker({
+        position: { lat: 18.0886, lng: 79.4694 },
+        map: map,
+        label: "Gate",
+      });
+    }
+
+    function showRoute() {
+      let destination = document.getElementById("destination").value;
+      if (!destination) {
+        alert("Please select a destination");
+        return;
+      }
+
+      let [lat, lng] = destination.split(",");
+      new google.maps.Marker({
+        position: { lat: parseFloat(lat), lng: parseFloat(lng) },
+        map: map,
+        label: "Dest",
+      });
+
+      // Simple Polyline route (no billing required)
+      let routePath = new google.maps.Polyline({
+        path: [
+          { lat: 18.0886, lng: 79.4694 }, // Main Gate
+          { lat: parseFloat(lat), lng: parseFloat(lng) }, // Destination
+        ],
+        geodesic: true,
+        strokeColor: "#FF0000",
+        strokeOpacity: 1.0,
+        strokeWeight: 3,
+      });
+      routePath.setMap(map);
+    }
+
+    // Room selector
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("roomSelect").addEventListener("change", function () {
+        let selected = this.value;
+        let roomText = this.options[this.selectedIndex].text;
+
+        if (selected) {
+          let imgPath = "rooms/" + selected; // always load from /rooms folder
+          document.getElementById("roomResult").innerText = "You selected " + roomText;
+          document.getElementById("roomImage").src = imgPath;
+          document.getElementById("roomImage").style.display = "block";
+        } else {
+          document.getElementById("roomResult").innerText = "";
+          document.getElementById("roomImage").style.display = "none";
+        }
+      });
+    });
+  </script>
+
+  <!-- Load Google Maps API -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCiAXyFrp17stt0f3fzS0rN_gf4SLWUWzU&callback=initMap">
+  </script>
+</body>
+</html>
+
+  
